@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Document Object Model -->
+  <!-- DOM: Interface de programação que representa página(s) WEB como 
+        uma árvore de objetos. Ele transforma as tags em nós manipuláveis, 
+        permitindo assim a manipulação atraves do JS 
+    -->
+  <title>DOM</title>
+</head>
+
+<body>
+  <h1 id="titulo">Titulo</h1>
+  <h2 class="subtitulo">Titulo 1</h2>
+  <h2 class="subtitulo">Titulo 2</h2>
+  <p>Um texto qualquer</p>
+
+  <!-- section.container>div.container-cards>p{Texto da Div Container} -->
+  <section class="container">
+    <div class="container-cards">
+      <p id="texto">Texto2 da Div Container</p>
+      <p id="texto">Texto2 da Div Container</p>
+      <p id="texto">Texto2 da Div Container</p>
+      <p id="texto">Texto2 da Div Container</p>
+
+      <!-- span{Item $}*5 -->
+      <span>Item 1</span>
+      <span>Item 2</span>
+      <span>Item 3</span>
+      <span>Item 4</span>
+      <span>Item 5</span>
+    </div>
+  </section>
+
+  <!--  section.company>h1#titulo{Titulo Company}+(div.items>p{Item $})*4 -->
+  <!-- Selecionar a SECTION pela CLASSE -->
+  <!-- Selecionar o titulo pelo ID -->
+  <!-- Selecionar os paragrafos pela TAG "p" -->
+  <!-- Selecionar o Item 1 pelo querySelector -->
+  <!-- Selecionar as divs pelo querySelectorAll -->
+  <section class="company">
+    <h1 id="titulo">Titulo Company</h1>
+    <div class="items">
+      <p>Item 1</p>
+    </div>
+    <div class="items">
+      <p>Item 2</p>
+    </div>
+    <div class="items">
+      <p>Item 3</p>
+    </div>
+    <div class="items">
+      <p>Item 4</p>
+    </div>
+        <p id="exemplo">
+      Texto Visivel 
+      <span style='display: none'>Texto Oculto </span>
+    </p>
+    <button id="btn">B U T T O N</button>
+
+  <a id="link" href="https://gogle.com">Gogle</a>
+
+  </section>
+
+  <script>
+    // document: Ponto de entrada, objeto global, é atraves dele que manipulamos e acessamos
+    // todo o conteúdo do DOM
+
+    // getElementById: retorna apenas um elemento
+    const titulo = document.getElementById("titulo");
+    // getElementsByClassName: retorna uma lista (HTMLCollection)
+    const subtitulos = document.getElementsByClassName("subtitulo");
+    // getElementsByTagName: retorna uma lista (HTMLCollection)
+    const paragrafo = document.getElementsByTagName("p");
+    // querySelector: seleciona um elemento que corresponda ao caminho/seletor css
+    const parag = document.querySelector(".container .container-cards p");
+    // querySelectorAll: seleciona todos os elementos que corresponda ao caminho/seletor css
+    const spans = document.querySelectorAll(
+      ".container .container-cards span",
+    );
+
+    // console.log(titulo);
+    // console.log(subtitulos[0]);
+    // console.log(subtitulos[1]);
+    // console.log(paragrafo);
+    // console.log(parag);
+    // console.log(spans);
+
+
+    // ---
+    // textContent -> captura ou manipula o texto do elemento
+    console.log(titulo.textContent);
+    titulo.textContent = 'Novo Titulo';
+    const exemplo = document.getElementById("exemplo");
+    console.log(exemplo.textContent);
+    // innerText -> captura ou manipula o texto do elemento porem retorna apenas o texto visivel
+    console.log(exemplo.innerText);
+    
+    // innerHTML -> Manipula o conteudo
+    exemplo.innerHTML = "<strong>Texto em Negrito</strong>"
+
+    const container = document.getElementsByClassName("container")[0];
+    container.style.backgroundColor = "red";
+    parag.style.fontSize = "50px";
+    
+    const btn = document.getElementById("btn");
+    btn.style.padding = "10px";
+    btn.style.textAlign = "center";
+    btn.style.width = "125px";
+    btn.style.borderRadius = "10px";
+    btn.style.border = "none";
+    btn.style.boxShadow = "3px 3px #000";
+
+
+    //MANIPULANDO CLASSES
+
+    // .classList -> Manipular classes CSS
+    //.add -> Adicoona uma classe ao elemento
+    // .remove  -. remove uma classe ao elemento
+    // .toggle -> Adiciona se não existir, e se existir el remove
+    // .contains -> verifica se a classe existe no elemento
+    btn.classList.add("ativo");
+    btn.classList.remove("ativo");
+    btn.classList.toggle("ativo");
+    console.log(btn.classList.contains("ativo"));
+
+    // MANIPULANDO ATRIBUTOS
+    const link = document.querySelector("#link");
+    // getAttibute - Retorna o valor do atributo
+    console.log(link.getAttribute("href"));
+    // altera ou definne um atribuo
+    link.setAttribute("href", "https://youtube.com")
+    // cirando atributo title
+    link.setAttribute("title", "Ir para o youtube");
+    link.setAttribute("target", "_blank");
+    //remove atributo title
+    link.removeAttribute("tittle");
+
+    console.log(link.hasAttribute("target"));
+
+
+  </script>
+
+  <!-- <script src="./scripts.js"></script> -->
+</body>
+
+</html>
